@@ -10,6 +10,7 @@ import java.io.*;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 public final class Config implements Serializable {
     @Serial
@@ -103,16 +104,41 @@ public final class Config implements Serializable {
     public int trackVillagerPositionEveryNTicks = 200;
 
     //AI
+    @SuppressWarnings("unused")
     public String _read_this_before_using_villager_ai = "https://github.com/Luke100000/minecraft-comes-alive/wiki/GPT3-based-conversations";
     public boolean enableVillagerChatAI = false;
-    public int villagerChatAIIntelligence = 4;
     public String villagerChatAIEndpoint = "https://api.conczin.net/v1/mca/chat";
+    public boolean villagerChatAIUseTools = false;
     public String villagerChatAIToken = "";
-    public String villagerChatAIModel = "mistral-small";
+    public String villagerChatAIModel = "default";
+    public String villagerChatAISystemPrompt = "";
+    public boolean villagerChatAIUseLongTermMemory = false;
+    public boolean villagerChatAIUseSharedLongTermMemory = false;
+    public boolean villagerChatAIIncludeSessionInformation = false;
+
+    //InworldAI
+    public String inworldAIToken = "";
+    public Map<UUID, String> inworldAIResourceNames = new HashMap<>();
 
     // TTS
     public boolean enableOnlineTTS = false;
-    public String villagerTTSServer = "http://api.rk.conczin.net/";
+    public String onlineTTSModel = "default";
+    public String onlineTTSServer = "https://api.rk.conczin.net/";
+    public String player2Url = "http://127.0.0.1:4315/";
+    public String elevenlabsPrivateAPIkey = "";
+    public String elevenlabsModel = "eleven_turbo_v2_5";
+    public List<String> elevenlabsMaleVoices = List.of(
+            "ErXwobaYiN019PkySvjV",
+            "VR6AewLTigWG4xSOukaG",
+            "onwK4e9ZLuTAKqWW03F9",
+            "onwK4e9ZLuTAKqWW03F9"
+    );
+    public List<String> elevenlabsFemaleVoices = List.of(
+            "MF3mGyEYCl7XYWbV9V6O",
+            "AZnzlk1XvdvUeBnXmlld",
+            "pMsXgVXv3BLzUgSXRplE",
+            "AZnzlk1XvdvUeBnXmlld"
+    );
 
     //village behavior
     public float guardSpawnFraction = 0.175f;
